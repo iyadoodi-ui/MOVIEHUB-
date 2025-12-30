@@ -1,0 +1,105 @@
+:root {
+    --primary: #e50914; /* Netflix Red */
+    --dark: #141414;
+    --card-bg: #1f1f1f;
+    --text: #ffffff;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--text);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(0, 0, 0, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { font-size: 1.6rem; font-weight: 900; letter-spacing: 1px; }
+.logo span { color: var(--primary); }
+
+#movieSearch {
+    padding: 10px 15px;
+    border-radius: 4px;
+    border: 1px solid #333;
+    width: 250px;
+    background: #222;
+    color: white;
+    outline: none;
+}
+
+/* Hero Section */
+.hero {
+    height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+/* Grid & Cards */
+.section-title { padding: 30px 5% 0; }
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    padding: 30px 5%;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.card:hover { transform: scale(1.05); }
+
+.card img { width: 100%; height: 300px; object-fit: cover; }
+
+.rating {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0,0,0,0.8);
+    color: #f5c518; /* IMDB Gold */
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.card-info { padding: 12px; }
+.card-info h3 { margin: 0; font-size: 1.1rem; }
+.card-info p { color: #888; font-size: 0.85rem; margin-top: 5px; }
+
+.like-btn {
+    background: none;
+    border: 1px solid #444;
+    color: white;
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.like-btn.liked { background: var(--primary); border-color: var(--primary); }
